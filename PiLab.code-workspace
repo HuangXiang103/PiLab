@@ -1,0 +1,234 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "PiLab"
+    }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "files.associations": {
+      "*.dts": "devicetree",
+      "*.dtsi": "devicetree",
+      "Kbuild": "makefile"
+    },
+    "files.exclude": {
+      ".state": true,
+      "**/.state": true,
+      "**/node_modules": true,
+      "panel/generated": true,
+      "**/__pycache__": true,
+      "samples/output": true
+    },
+    "search.exclude": {
+      "**/.state/**": true,
+      "**/node_modules/**": true,
+      "panel/generated/**": true,
+      "samples/output/**": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "options": {
+      "cwd": "${workspaceFolder}"
+    },
+    "presentation": {
+      "reveal": "always",
+      "panel": "dedicated",
+      "clear": true
+    },
+    "tasks": [
+      {
+        "label": "PiLab · 启动树莓派 / Start VM",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "lab.mjs",
+          "ready"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "PiLab · 新建工程 / New project",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "build.mjs",
+          "new",
+          "${input:starter}",
+          "${input:projectName}"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "PiLab · 构建当前工程 / Build active project",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "build.mjs",
+          "build",
+          "${file}"
+        ],
+        "dependsOn": "PiLab · 启动树莓派 / Start VM",
+        "problemMatcher": [
+          {
+            "base": "$gcc",
+            "fileLocation": [
+              "relative",
+              "${fileDirname}"
+            ]
+          }
+        ],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "PiLab · 测试当前工程 / Test active project",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "build.mjs",
+          "test",
+          "${file}"
+        ],
+        "dependsOn": "PiLab · 启动树莓派 / Start VM",
+        "problemMatcher": [
+          {
+            "base": "$gcc",
+            "fileLocation": [
+              "relative",
+              "${fileDirname}"
+            ]
+          }
+        ],
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "PiLab · 检查报警驱动 / Check alarm driver",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "build.mjs",
+          "check",
+          "projects/pilab_alarm"
+        ],
+        "dependsOn": "PiLab · 启动树莓派 / Start VM",
+        "problemMatcher": [
+          {
+            "base": "$gcc",
+            "fileLocation": [
+              "relative",
+              "${workspaceFolder}/projects/pilab_alarm"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "PiLab · 检查总线驱动 / Check bus drivers",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "build.mjs",
+          "check",
+          "projects/pilab_peripherals"
+        ],
+        "dependsOn": "PiLab · 启动树莓派 / Start VM",
+        "problemMatcher": [
+          {
+            "base": "$gcc",
+            "fileLocation": [
+              "relative",
+              "${workspaceFolder}/projects/pilab_peripherals"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "PiLab · 打开工作台 / Open studio",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "lab.mjs",
+          "open"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "PiLab · 查看工程 / List projects",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "projects.mjs",
+          "list"
+        ],
+        "problemMatcher": [],
+        "dependsOn": "PiLab · 启动树莓派 / Start VM"
+      },
+      {
+        "label": "PiLab · 检查环境 / Check environment",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "doctor.mjs",
+          "--guest",
+          "--full"
+        ],
+        "problemMatcher": [],
+        "dependsOn": "PiLab · 启动树莓派 / Start VM"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "starter",
+        "type": "pickString",
+        "description": "工程模板 / Project template",
+        "options": [
+          {
+            "label": "内核模块与设备树 / Module and device tree",
+            "value": "module"
+          },
+          {
+            "label": "C 应用 / Application",
+            "value": "c"
+          },
+          {
+            "label": "C++ 差速底盘 / Differential drive",
+            "value": "cpp"
+          },
+          {
+            "label": "IIO 采集 / Acquisition",
+            "value": "iio"
+          },
+          {
+            "label": "SocketCAN",
+            "value": "can"
+          },
+          {
+            "label": "Modbus RTU",
+            "value": "rtu"
+          },
+          {
+            "label": "Python",
+            "value": "py"
+          },
+          {
+            "label": "ROS 2",
+            "value": "ros"
+          }
+        ],
+        "default": "module"
+      },
+      {
+        "id": "projectName",
+        "type": "promptString",
+        "description": "项目名 / Project name · [a-z][a-z0-9_]{1,39}",
+        "default": "lab_probe"
+      }
+    ]
+  }
+}

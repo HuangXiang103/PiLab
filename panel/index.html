@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PiLab · 嵌入式与具身智能开发平台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="/assembly.css">
+<link rel="stylesheet" href="/robots.css">
+<link rel="stylesheet" href="/mcu.css">
+<link rel="stylesheet" href="/studio/studio.css">
+<link rel="stylesheet" href="/studio/plate.css">
+<link rel="stylesheet" href="/library/inventory.css">
+<link rel="stylesheet" href="/library/circuits.css">
+<link rel="stylesheet" href="/library/drivers.css">
+<link rel="stylesheet" href="/library/editor.css">
+<link rel="stylesheet" href="/library/workspace.css">
+<link rel="stylesheet" href="/i18n/shell.css">
+<link rel="stylesheet" href="/xterm/xterm/css/xterm.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path class="logo-base" d="M2 12l14 8v15L2 27Z"/><path class="logo-layer" d="M20 20l14-8v15l-14 8Z"/><path class="logo-top" d="M2 8.5 18 0l16 8.5L18 17Z"/></svg>PiLab<span>具身智能</span></div>
+  <nav aria-label="工作区"><i class="nav-current" aria-hidden="true"></i><button id="sim" class="active" data-icon="cube">机器人工作台</button><button id="models" data-icon="mount">三维装配</button><button id="hardware" data-icon="wire">电路实验</button><button id="esp" data-icon="chip">单片机</button><button id="terminal" data-icon="term">开发终端</button><button id="linux" data-icon="monitor">Linux 桌面</button></nav>
+  <div class="host"><i class="indicator"></i><span id="link">等待连接</span>
+    <div class="lang-switch" role="group" aria-label="切换语言" data-verbatim>
+      <button type="button" lang="zh-CN" data-lang="zh-CN" aria-pressed="true" aria-label="中文" title="中文">中</button>
+      <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+    </div><button id="help" data-icon="help" title="使用帮助" aria-label="使用帮助"></button></div>
+</header>
+<main id="lab" hidden>
+  <section id="workspace">
+    <div id="circuitNav"></div>
+    <div class="tools">
+      <div class="cluster">
+        <button data-tool="orbit" data-icon="orbit" class="active">旋转</button>
+        <button data-tool="wire" data-icon="wire">接线</button>
+        <button data-tool="delete" data-icon="cut">拆除</button>
+      </div>
+      <div class="cluster">
+        <button id="undo" data-icon="undo" title="撤销 Ctrl+Z" disabled>撤销</button>
+        <button id="redo" data-icon="redo" title="重做 Ctrl+Y" disabled>重做</button>
+        <button id="clear" data-icon="bin" title="清空面包板，可撤销">清空</button>
+      </div>
+      <div class="cluster push">
+        <button id="top" data-icon="top">俯视</button>
+        <button id="home" data-icon="fit">复位视角</button>
+        <button id="focus" data-icon="expand" title="全屏查看实物" aria-label="全屏查看实物"></button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="scene"></div>
+      <div class="caption"><b>Raspberry Pi 4 Model B</b><span>Cortex-A72 × 4 &nbsp; / &nbsp; ARM64 &nbsp; / &nbsp; 2 GB</span></div>
+      <div class="zoom"><button id="plus" aria-label="放大" title="放大">+</button><button id="minus" aria-label="缩小" title="缩小">−</button></div>
+      <div class="info" id="hint">加载三维模型…</div>
+    </div>
+    <div id="shelf">
+      <button id="benchLibrary" title="添加可接线的器件">器件库</button>
+      <button data-tool="led"><svg viewBox="0 0 52 42"><path stroke="#989fa2" stroke-width="2" d="M21 23v13m10-13v16"/><path fill="#c6272e" d="M16 27V14a10 10 0 0 1 20 0v13Z"/><rect x="14" y="24" width="24" height="5" rx="2" fill="#e0383e"/><path d="M20 16q0-6 5-7" fill="none" stroke="#ff9898" stroke-linecap="round" stroke-width="3"/></svg><span>发光二极管<small>红色 LED</small></span></button>
+      <button data-tool="resistor"><svg viewBox="0 0 52 42"><path stroke="#979da3" stroke-width="2" d="M1 21h50"/><rect x="8" y="14" width="36" height="14" rx="6" fill="#ddba81"/><path d="M15 14v14m7-14v14" stroke="#f66b1c" stroke-width="4"/><path d="M29 14v14" stroke="#794126" stroke-width="4"/><path d="M38 14v14" stroke="#bc8b2b" stroke-width="3"/></svg><span>限流电阻<small>330 Ω</small></span></button>
+      <button data-tool="pot"><svg viewBox="0 0 52 42"><path d="M16 28v10m10-10v10m10-10v10" stroke="#aaaeaf" stroke-width="3"/><rect x="10" y="9" width="32" height="24" rx="3" fill="#2076b3"/><circle cx="26" cy="18" r="14" fill="#464d53"/><circle cx="26" cy="17" r="11" fill="#20272b"/><path d="M26 16l5-7" stroke="#fff" stroke-width="2"/></svg><span>电位器<small>模拟输入</small></span></button>
+      <button data-tool="adc"><svg viewBox="0 0 52 42"><rect x="4" y="5" width="44" height="29" rx="3" fill="#186e63"/><rect x="17" y="11" width="18" height="13" fill="#171e21"/><path d="M10 30v9m8-9v9m8-9v9m8-9v9m8-9v9" stroke="#d7ae50" stroke-width="3"/><circle cx="10" cy="11" r="2" fill="#ede7cf"/></svg><span>ADC 模块<small>MCP3221</small></span></button>
+    </div>
+  </section>
+  <aside>
+    <div id="circuitPane" hidden></div>
+    <div class="heading"><div><small>树莓派 · GPIO</small><h1>传感器报警灯</h1></div><button id="sweep" data-icon="play">演示</button></div>
+    <div class="group">
+      <div class="row"><b>模拟输入</b><span class="mono">ADC · 12 bit</span></div>
+      <div class="reading"><output id="raw">3000</output><span id="volt">2.418 V</span></div>
+      <input id="slider" aria-label="ADC 模拟输入" type="range" min="0" max="4095" value="3000">
+      <div class="ticks"><span>0</span><span>4095</span></div>
+      <div class="presets"><button data-value="1800">低 1800</button><button data-value="2400">中 2400</button><button data-value="3000">高 3000</button></div>
+    </div>
+    <div class="group trace">
+      <div class="row"><b>实时信号</b><span class="mono">ADC · 12 s</span></div>
+      <canvas id="scope" aria-label="最近十二秒的 ADC 读数和 LED 电平"></canvas>
+      <div class="row output"><div><i id="bulb"></i><strong id="out">等待采样</strong></div><span class="mono">GPIO 17 &nbsp;<span id="level">—</span></span></div>
+      <p id="bounds">≥ 2600 亮灯，≤ 2200 熄灯，中间保持上一次状态。</p>
+    </div>
+    <div class="group">
+      <div class="row"><b>接线检查</b><span id="count">12 根跳线</span></div>
+      <div class="line" id="senseLine">电位器 → ADC → I²C</div>
+      <div class="line" id="ledLine">GPIO 17 → 电阻 → LED → GND</div>
+      <button class="restore" id="reset" data-icon="restore">恢复示例电路</button>
+    </div>
+    <div id="runtime"><select id="backend" aria-label="运行方式"><option value="module">内核驱动</option><option value="sensor">C 应用程序</option></select><button id="reconnect" data-icon="restore">重连</button><b id="mode">等待 Linux 程序</b><p id="detail">程序位于 ~/work/sensor.c</p></div>
+  </aside>
+</main>
+<main id="assembly" hidden></main>
+<main id="robots"></main>
+<main id="mcu" hidden></main>
+<main id="dev" hidden>
+  <div class="tools"><b>pi@pilab</b><code>~/projects</code><span id="ptyState">连接中</span><button id="projectLab" class="push" data-icon="term">Linux 工程</button><button id="driverLab" data-icon="chip">Linux 外设</button><button id="retryShell" data-icon="restore">重新连接</button><button id="maxTerm" data-icon="expand">全屏</button></div>
+  <div id="console"><div id="tty"></div></div>
+  <div class="bottom"><b>填入命令</b>
+    <button data-cmd="cd ~/projects/pilab_alarm &amp;&amp; make check dtbo">编译驱动</button>
+    <button data-cmd="cd ~/projects/pilab_alarm &amp;&amp; sudo bash test.sh">设备树自测</button>
+    <button data-cmd="cd ~/projects/telemetry &amp;&amp; make test run">定时采集</button>
+    <button data-cmd="pilab-ros">进入 ROS 2</button>
+    <button data-cmd="uname -a &amp;&amp; gpiodetect">系统信息</button>
+    <small>按 Enter 执行</small></div>
+</main>
+<main id="screen" hidden>
+  <div class="tools"><b>Raspberry Pi OS</b><span id="remoteStatus">正在连接</span><button id="newSession" class="push" data-icon="restore">重新连接</button><button id="expand" data-icon="fit">全屏</button></div>
+  <div id="vnc"></div>
+  <div class="bottom">在桌面终端运行 <code>cd ~/projects/pilab_alarm &amp;&amp; make check dtbo</code> 编译平台驱动与设备树。双击 Windows 文件夹内的「VSCode开发.cmd」可远程编辑。</div>
+</main>
+<dialog id="guide">
+  <div class="row"><h1>使用 PiLab</h1><button id="dismiss" aria-label="关闭">×</button></div>
+  <div class="guide-steps">
+    <section><span>01</span><div><h3>搭建机器人</h3><p>点击「新建」选择整机或空白项目。从「器件库」搜索型号，点击添加或拖到画布。选中后可调整尺寸、颜色、父零件和关节。在这台电脑的同一浏览器自动保存，迁移前请导出项目。</p></div></section>
+    <section><span>02</span><div><h3>导入三维模型</h3><p>从 SolidWorks 导出 STEP，或用 solidworks/convert.cmd 转换。工作台支持拆分多实体 STEP，也能导入 STL、OBJ、GLB 和带网格的 URDF 压缩包。三维装配里搭好的样机可以送到工作台。</p></div></section>
+    <section><span>03</span><div><h3>试车和编程</h3><p>点击「运行仿真」，用 WASD 驾驶，空格制动。切换场景，摆放障碍物，控制关节或编排动作。用「记录」保存轨迹和传感器读数，可回看或导出 CSV。</p></div></section>
+    <section><span>04</span><div><h3>单片机联调</h3><p>打开「单片机」选择 ESP32、STM32、Arduino 或 Pico，编译并启动固件，加载虚拟信号并观察串口。给差速或履带底盘安装可运行的主控后，也可在仿真中用固件控制轮速。</p></div></section>
+    <section><span>05</span><div><h3>电路实验</h3><p>从实验模板开始，或选择器件并点击面包板空孔。用「接线」依次点击两个端点。检查接点表和支持的直流电压。按 Esc 取消，Ctrl + Z 撤销。实验接点采用简化顺序，请按实物数据手册接线。</p></div></section>
+    <section><span>06</span><div><h3>用 ROS 2 控制小车</h3><p>运行四驱车，点右下角「连接 ROS 2」，打开仿真页的「Linux 终端」。点「曲线行驶」后按回车执行，Ctrl+C 停止程序。点「相机像素」可在树莓派上处理图像。隐藏场景会暂停仿真并断开 ROS 2。</p></div></section>
+    <section><span>07</span><div><h3>开发 Linux 驱动</h3><p>在「开发终端」打开「Linux 外设」，运行内核自测或采集 IIO 数据。源代码在 ~/projects/pilab_peripherals。设备树、sysfs 和告警示例在 ~/projects/pilab_alarm。终端、Linux 桌面和 VSCode开发.cmd 共用同一台 ARM64 虚拟机。</p></div></section>
+    <section><span>08</span><div><h3>运行范围</h3><p>「本地预演」可用于装配、电路和运动学。固件、Linux 内核实验及 ROS 2 需要本地服务。模型尺寸、接点和传感器为实验参考，未模拟完整电气时序、摩擦或承载能力。</p></div></section>
+  </div>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

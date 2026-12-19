@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(@NAME@ LANGUAGES CXX)
+add_executable(drive drive.cpp)
+target_compile_features(drive PRIVATE cxx_std_17)
+target_compile_options(drive PRIVATE -Wall -Wextra -Wpedantic -Werror)
+enable_testing()
+
+function(test_motion name speed yaw expected)
+  add_test(NAME ${name} COMMAND drive ${speed} ${yaw})
+  set_tests_properties(${name} PROPERTIES PASS_REGULAR_EXPRESSION "${expected}")
+endfunction()
+
+test_motion(straight 0.4 0 "left=0[.]400 right=0[.]400")
+test_motion(turn 0 1 "left=-0[.]134 right=0[.]134")
+test_motion(reverse -0.2 0 "left=-0[.]200 right=-0[.]200")
+test_motion(limit 1 2 "left=0[.]520 right=0[.]900")
+add_test(NAME invalid COMMAND drive nan 0)
+set_tests_properties(invalid PROPERTIES WILL_FAIL TRUE)

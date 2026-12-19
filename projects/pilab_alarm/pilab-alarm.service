@@ -1,0 +1,14 @@
+[Unit]
+Description=PiLab virtual sensor device tree overlay and Linux driver
+After=sys-kernel-config.mount systemd-modules-load.service
+Requires=sys-kernel-config.mount
+Before=pilab-desktop.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/lib/pilab-alarm/manage.sh start
+ExecStop=/usr/local/lib/pilab-alarm/manage.sh stop
+
+[Install]
+WantedBy=multi-user.target

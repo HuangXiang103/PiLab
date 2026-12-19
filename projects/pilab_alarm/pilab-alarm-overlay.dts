@@ -1,0 +1,17 @@
+/dts-v1/;
+/plugin/;
+
+/* A virtual input. No GPIO, interrupt or physical address is claimed. */
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            pilab-alarm {
+                compatible = "pilab,alarm-v1";
+                threshold-high = <2600>;
+                threshold-low = <2200>;
+                status = "okay";
+            };
+        };
+    };
+};

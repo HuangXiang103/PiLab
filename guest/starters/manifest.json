@@ -1,0 +1,10 @@
+{
+  "c": ["main.c", "Makefile"],
+  "module": ["driver.c", "sample-overlay.dts", "Makefile", "README.md"],
+  "cpp": ["drive.cpp", "CMakeLists.txt", "Makefile"],
+  "iio": ["read_iio.c", "Makefile", "README.md"],
+  "can": ["can.c", "loopback.sh", "Makefile"],
+  "rtu": ["meter.py", "test_meter.py", "Makefile"],
+  "py": ["main.py", "test_main.py", "Makefile"],
+  "ros": ["node.py", "Makefile"]
+}

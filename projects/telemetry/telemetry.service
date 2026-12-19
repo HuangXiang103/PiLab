@@ -1,0 +1,12 @@
+[Unit]
+Description=PiLab Linux telemetry sampler
+
+[Service]
+Type=simple
+ExecStart=%h/projects/telemetry/build/telemetry --interval-ms 5000 --output %t/pilab-telemetry.csv
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

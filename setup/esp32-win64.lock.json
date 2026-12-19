@@ -1,0 +1,133 @@
+[
+  {
+    "pack": "esp32",
+    "name": "esp32",
+    "version": "3.3.12",
+    "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32-core-3.3.12.zip",
+    "size": 51102895,
+    "sha256": "87401004f279a206781e368b66098a8383b7cf87cce7811a6afd0163503fa78f"
+  },
+  {
+    "pack": "esp32",
+    "name": "esp-x32",
+    "version": "2601",
+    "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+    "size": 413859845,
+    "sha256": "82cbe0353c2e7c96acc8755c854aaa2d93d346c6a378fc692e60b3912c560108",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "esp32",
+    "name": "esp-rv32",
+    "version": "2601",
+    "url": "https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/riscv32-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip",
+    "size": 705866147,
+    "sha256": "c2734714e59f684b74d1cb278f75b4ae9ec546aa1e55d73786ef039410e4a8f7",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "esp32",
+    "name": "esptool_py",
+    "version": "5.3.1",
+    "url": "https://github.com/espressif/esptool/releases/download/v5.3.1/esptool-v5.3.1-windows-amd64.zip",
+    "size": 63962426,
+    "sha256": "2b4a73c45db27426685896f64ce3e557f63a64f43cc100cb65c0cc3486af96d3",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "esp32",
+    "name": "esp32-libs",
+    "version": "3.3.12",
+    "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32-libs-3.3.12.zip",
+    "size": 48020175,
+    "sha256": "4efd0f654c860b018e0ca2f858042ea6a78d8c2d57eef790b0d480d63bb56edc",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "esp32",
+    "name": "esp32s3-libs",
+    "version": "3.3.12",
+    "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32s3-libs-3.3.12.zip",
+    "size": 91711095,
+    "sha256": "08f4e7292fee97dc011dc64e3c670a9a4e83a6b52a604c4b9b18ab2885cdd092",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "esp32",
+    "name": "esp32c3-libs",
+    "version": "3.3.12",
+    "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.12/esp32c3-libs-3.3.12.zip",
+    "size": 60831692,
+    "sha256": "4f14e59ca2adc7b917126638287a7115a7a2c0b6aed98df6138f56c3491b3a29",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "builtin",
+    "name": "ctags",
+    "version": "5.8-arduino12",
+    "url": "https://downloads.arduino.cc/tools/ctags/ctags-5.8-arduino12-windows_amd64.tar.gz",
+    "size": 150760,
+    "sha256": "c0ea4b3d5ed57ef91762ee0b80dc2e77add2e6161db9a219c35386660e4c2934",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "builtin",
+    "name": "dfu-discovery",
+    "version": "0.1.2",
+    "url": "https://downloads.arduino.cc/discovery/dfu-discovery/dfu-discovery_v0.1.2_Windows_64bit.zip",
+    "size": 2282491,
+    "sha256": "5ef334c4d566b0033c229c28b2b401bc98bad70d5c25e3027c038aa3cde0d10f",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "builtin",
+    "name": "mdns-discovery",
+    "version": "1.1.0",
+    "url": "https://downloads.arduino.cc/discovery/mdns-discovery/mdns-discovery_v1.1.0_Windows_64bit.zip",
+    "size": 3322320,
+    "sha256": "20a96d21dbc711710a23bc36ec86f906df172f66b0f8d23d9e4f72ebea44a24d",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "builtin",
+    "name": "serial-discovery",
+    "version": "1.5.2",
+    "url": "https://downloads.arduino.cc/discovery/serial-discovery/serial-discovery_v1.5.2_Windows_64bit.zip",
+    "size": 2302288,
+    "sha256": "53173e898c3bb1b548e1dd6fae663771c9d0b68c91eee9ea8b75f395048c0511",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "builtin",
+    "name": "serial-monitor",
+    "version": "0.15.0",
+    "url": "https://downloads.arduino.cc/monitor/serial-monitor/serial-monitor_v0.15.0_Windows_64bit.zip",
+    "size": 2564561,
+    "sha256": "005202ade1bcc5fd4b3c721a4b865f8608eef4d58518a82d43c67abfc52cdf4f",
+    "host": "x86_64-mingw32"
+  },
+  {
+    "pack": "cli",
+    "name": "arduino-cli",
+    "version": "1.6.0",
+    "url": "https://github.com/arduino/arduino-cli/releases/download/v1.6.0/arduino-cli_1.6.0_Windows_64bit.zip",
+    "size": 20404890,
+    "sha256": "2769b9b282ce597db9679d8ec14d726d57004ca4205ef4d7a795bf36b6cdc9d8"
+  },
+  {
+    "pack": "qemu",
+    "name": "xtensa",
+    "version": "9.2.2_20261109",
+    "url": "https://github.com/espressif/qemu/releases/download/esp-develop-9.2.2-20261109/qemu-xtensa-softmmu-esp_develop_9.2.2_20261109-x86_64-w64-mingw32.tar.xz",
+    "size": 36362200,
+    "sha256": "1ffa852b5f80ac6d51cdfac463658323c27a22b94c0d7e74b58065b00b2bf25f"
+  },
+  {
+    "pack": "qemu",
+    "name": "riscv32",
+    "version": "9.2.2_20261109",
+    "url": "https://github.com/espressif/qemu/releases/download/esp-develop-9.2.2-20261109/qemu-riscv32-softmmu-esp_develop_9.2.2_20261109-x86_64-w64-mingw32.tar.xz",
+    "size": 39817984,
+    "sha256": "2ad104a99f4db4ec16faf016910562738522b0b63d9ab485358e8f6f95604708"
+  }
+]

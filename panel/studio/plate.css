@@ -1,0 +1,59 @@
+.ws-import>div{display:flex;margin-bottom:7px;gap:6px}
+#robots .ws-import>div button{font-size:12px;gap:5px;padding:8px 2px;flex:1;min-width:0;border-radius:7px;white-space:nowrap;background:#eff4ff;color:#305cbd}
+#robots .ws-import>div button:hover{background:#e1ebff;color:#1c4dd3}
+#robots .ws-import>div svg{width:15px;height:15px}
+#robots .ws-modal.plate-dialog{width:min(925px,96vw);max-height:93dvh}
+.plate-dialog .ws-modal-body{padding:0}
+.plate-layout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(320px,1fr);grid-template-areas:"view form" "bottom bottom"}
+.plate-view{grid-area:view;background:#f6f9fe;padding:20px 21px 12px;border-right:1px solid #e1e9f4}
+.plate-form{grid-area:form;padding:20px 22px 14px;min-width:0}
+.plate-title,.plate-stats,.plate-pattern,.plate-groups,.plate-actions{display:flex;align-items:center;gap:7px}
+.plate-title{justify-content:space-between;min-height:24px}
+.plate-title strong{font-size:14px;font-weight:650}
+.plate-title>span{font:12px var(--mono);color:#7489a7;letter-spacing:.5px}
+.plate-drawing{margin-top:10px;border-radius:12px;background:#fdfefe;border:1px solid #d8e2f1;transition:opacity .15s}
+.plate-drawing.invalid{opacity:.4}
+#robots .plate-drawing>svg{display:block;width:100%;height:auto}
+.plate-stats{margin-top:17px;gap:10px}
+.plate-stats span{font-size:12px;flex:1;min-width:0;color:#6c7e98;border-left:2px solid #cdd9f0;padding-left:10px}
+.plate-stats b{display:block;margin-top:6px;color:#213859;font:600 17px var(--mono)}
+.plate-layout p{font-size:12px;line-height:1.6;color:#70829e;margin:13px 0 0}
+#robots .plate-title button{font-size:12px;color:#3665ce;padding:4px 6px}
+.plate-params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}
+.plate-params label{display:flex;gap:5px;flex-direction:column;font-size:12px;color:#546884}
+#robots .plate-params input,#robots .plate-pattern select{padding:7px 10px;border-radius:7px;border:1px solid #dbe2f1;background:#f8fafe;color:#22334d;width:100%;font:13px var(--mono);min-width:0;height:32px}
+#robots .plate-params input:focus,#robots .plate-pattern select:focus{outline:2px solid #648ff4;outline-offset:1px;background:white}
+.plate-params+.plate-title{margin-top:16px;border-top:1px solid #e3e9f3;padding-top:14px}
+.plate-pattern{margin-top:9px}
+#robots .plate-pattern button{padding:6px 7px}
+#robots .plate-pattern select{cursor:pointer;font-family:inherit;background:white}
+#robots .plate-groups button{min-width:23px;padding:4px 6px;color:#4b6186;background:#f1f5fc;font:600 12px var(--mono)}
+#robots .plate-groups button.on{color:white;background:var(--accent)}
+.plate-bottom{grid-area:bottom;padding:12px 21px;border-top:1px solid #dfe7f1;background:#fff;display:flex;gap:10px;align-items:center}
+.plate-notice{flex:1;color:#0b776b;font-size:12px;line-height:1.6}
+.plate-notice.warn{color:#ad420f}
+.plate-actions{gap:6px}
+#robots .plate-actions button{padding:8px 12px;gap:6px;font-size:13px}
+.plate-layout[aria-busy=true] .plate-notice{color:#365fc2}
+.plate-layout[aria-busy=true] .plate-notice:before{content:'';display:inline-block;border-radius:50%;border:2px solid #d6e1fa;border-top-color:#3e6ed7;width:10px;height:10px;margin-right:6px;vertical-align:-2px;animation:plateBusy .75s linear infinite}
+@keyframes plateBusy{to{transform:rotate(360deg)}}
+@media(max-width:790px){
+ .plate-layout{display:flex;flex-direction:column}
+ .plate-view,.plate-form{padding:12px 15px;border:0}
+ .plate-view{display:grid;grid-template-columns:minmax(0,1fr) 92px;column-gap:10px}
+ .plate-stats{align-items:start;justify-content:space-around;flex-direction:column;margin:14px 0 4px;gap:6px}
+ .plate-stats b{margin-top:2px;font-size:13px}
+ .plate-title,.plate-view p{grid-column:1/-1}
+ .plate-view p{margin:8px 0 0;font-size:11px}
+ .plate-bottom{padding:10px 13px;flex-direction:column;align-items:stretch;gap:6px;position:sticky;bottom:0}
+ #robots .plate-actions button{padding:7px 9px;font-size:12px}
+}
+@media(max-width:415px){
+ .plate-stats span{font-size:11px}
+ #robots .plate-actions button{padding:6px;font-size:11px}
+ #robots .plate-actions svg{display:none}
+ .plate-actions .ws-grow{display:none}
+ .plate-actions{justify-content:space-between;gap:3px}
+ .plate-groups{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.plate-drawing{transition:none}.plate-layout[aria-busy=true] .plate-notice:before{animation:none}}

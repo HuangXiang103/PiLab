@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            pilab-io {
+                compatible = "pilab,virtual-io-v1";
+                status = "okay";
+                i2c {
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    eeprom@50 {
+                        compatible = "atmel,24c02";
+                        reg = <0x50>;
+                        pagesize = <8>;
+                    };
+                    accel@69 {
+                        compatible = "pilab,imu-demo";
+                        reg = <0x69>;
+                    };
+                    adc@4d {
+                        compatible = "pilab,adc12";
+                        reg = <0x4d>;
+                    };
+                    climate@76 {
+                        compatible = "pilab,climate";
+                        reg = <0x76>;
+                    };
+                };
+                spi {
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    converter@0 {
+                        compatible = "pilab,spi-adc";
+                        reg = <0>;
+                        spi-max-frequency = <1000000>;
+                    };
+                    memory@1 {
+                        compatible = "pilab,spi-flash";
+                        reg = <1>;
+                        spi-max-frequency = <2000000>;
+                    };
+                };
+            };
+        };
+    };
+};

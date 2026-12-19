@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+require('./browser.cjs')(async({page,act,click,shot})=>{
+  const el=k=>page.locator('[data-el="'+k+'"]'),seq=k=>page.locator('[data-seq="'+k+'"]');
+  let output='';
+  page.on('websocket',ws=>{
+    if(!new URL(ws.url()).pathname.startsWith('/shell/'))return;
+    ws.on('framereceived',({payload})=>output+=payload.toString());
+  });
+  await click('[data-piece=servo]');await act('run');await click('[data-pane="4"]');
+  await seq('add').click();
+  const row=page.locator('[data-step]').last(),select=row.locator('select');
+  await select.selectOption(await select.locator('option[value$="_servo"]').getAttribute('value'));
+  await row.locator('input').fill('30');await row.locator('input').blur();
+  await el('connect').click();await el('toggleShell').click();
+  await page.locator('[data-term=ptyState]').filter({hasText:'已连接'}).waitFor({timeout:40000});
+  await el('status').filter({hasText:'已连接'}).waitFor({timeout:120000});
+  await seq('ros').click();
+  assert.match(await seq('hint').textContent(),/已填入/);
+  await page.waitForTimeout(540);
+  await page.keyboard.press('Enter');
+  const end=Date.now()+105000;
+  while(!/DONE x=.*yaw=.*\d|STOP |Traceback/.test(output)&&Date.now()<end)await page.waitForTimeout(300);
+  console.log(output.slice(-512));
+  await shot('ros-play');
+  assert.match(output,/DONE x=.*yaw=.*\d/);
+  const [x,y,a]=await page.locator('.sim-read b').evaluateAll(bs=>bs.map(b=>+b.textContent));
+  assert.ok(Math.abs(x-.4)<.025&&Math.abs(y-.3)<.025&&Math.abs(a-90)<1.5);
+  const servo=await el('control').locator('output').last().textContent();
+  assert.ok(Math.abs(parseFloat(servo)-30)<.25);
+  console.log('PASS real ARM64 ROS 2 action player, pose and servo',x,y,a,servo);
+  await el('connect').click();await el('return').click();
+},{connect:true}).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,54 @@
+const test=require('./browser.cjs'),assert=require('node:assert/strict');
+test(async({page,shot,act,click})=>{
+  await shot('catalog-workspace');
+  const inventory=async()=>{await act('inventory');await page.waitForSelector('.lib-preview canvas');};
+  await inventory();
+  const search=async q=>page.fill('.lib-head input',q);
+  assert.equal(await page.locator('.lib-grid button[data-item]').count(),426);
+  await click('[data-section="4"]');
+  await click('[data-item=bluepill]');
+  await click('[data-do=star]');
+  await shot('catalog-controllers');
+  await click('[data-section="-1"]');
+  assert.equal(await page.locator('.lib-grid button[data-item]').count(),1);
+  await click('[data-do=add]');
+  await page.locator('.ws-namefield input').waitFor();
+  assert.match(await page.inputValue('.ws-namefield input'),/F103/);
+  await inventory();
+  await search('pressure');
+  await click('[data-item=bmp280]');
+  await shot('catalog-sensor');
+  await search('oled');
+  await click('[data-item=oled96]');
+  assert.ok((await page.locator('.lib-pins').innerText()).includes('SDA'));
+  await page.setViewportSize({width:390,height:844});
+  await shot('catalog-mobile');
+  await click('[data-do=add]');
+  assert.ok((await page.inputValue('.ws-namefield input')).includes('OLED'));
+  const stats=await page.evaluate(async()=>{
+    const {catalog,component}=await import('/studio/parts.js');
+    const {part}=await import('/studio/kits.js');
+    const {fresh,estimate}=await import('/studio/projects.js');
+    const {compileRobot}=await import('/studio/rig.js');
+    const {devices}=await import('/library/definitions.js');
+    const {sprites}=await import('/studio/sprites.js');
+    const {englishNames}=await import('/library/names.js');
+    const {signal}=await import('/library/features.js');
+    const T=await import('three');
+    const out={n:0,cameras:0,lasers:0,rangers:0,axes:0,signal:0,headers:0};
+    for(const [kind,m] of Object.entries(devices)){
+      const d=fresh('rover');d.parts=[part(kind)];
+      const robot=compileRobot(d),box=robot.box;
+      if(!sprites['parts-'+kind]||!englishNames[kind]||/[\u3400-\u9fff]/.test(englishNames[kind]))throw Error('Missing label '+kind);
+      if(box.isEmpty()||box.getSize(new T.Vector3()).toArray().some(n=>!isFinite(n)||n<.08||n>1500))throw Error('Bad dimensions '+kind);
+      robot.tick({dt:.1,t:1,demo:true,v:.3,w:.1,lateral:0,steer:0});
+      if(robot.values().some(n=>!isFinite(n)))throw Error('Invalid joint '+kind);
+      if(m.port==='wheel'&&estimate(d).wheelRadius!==m.d/2)throw Error('Bad wheel radius '+kind);
+      out.n++;out.cameras+=robot.cameras.length;out.lasers+=robot.lasers.length;out.rangers+=robot.sonars.length;
+      out.axes+=robot.joints.length;
+      if(m.pins.length)out.headers++;if(signal(kind))out.signal++;
+    }
+    return out;
+  });
+  console.log('New models',stats);assert.equal(stats.n,384);assert.equal(stats.headers,304);
+}).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,181 @@
+#mcu {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,25vw,378px);gap:18px;
+  max-width:2048px;height:calc(100dvh - 68px);min-height:630px;margin:auto;padding:18px 2vw 20px;
+  color:#193735;
+}
+#mcu button{font-size:13px}
+#mcu button:disabled,#mcu input:disabled{opacity:.54;cursor:default}
+#mcu button:disabled:hover{color:inherit;background:inherit}
+#mcu input{accent-color:var(--green)}
+#mcu .m-lab,#mcu .m-side{
+  border:1px solid #d5e0df;background:white;border-radius:14px;overflow:hidden;
+  min-width:0;box-shadow:0 3px 10px #14333306
+}
+#mcu .m-lab{display:grid;grid-template-rows:auto minmax(260px,1fr) clamp(220px,34%,380px)}
+#mcu .m-side{overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column}
+#mcu .m-boards,#mcu .m-row,#mcu .m-band,#mcu .m-input,#mcu .m-presets,
+#mcu .m-arrows,#mcu .m-buttons,#mcu .m-live,#mcu .m-bulb,#mcu .m-motors,#mcu .m-send {
+  display:flex;gap:8px;align-items:center
+}
+#mcu .m-boards{padding:11px 14px;gap:6px;overflow:auto;scrollbar-width:thin}
+#mcu .m-boards button{font:600 14px/1.6 "Segoe UI",sans-serif;padding:7px 16px}
+#mcu .m-boards [aria-pressed=true]{color:#006045;background:#e4f4eb;opacity:1}
+#mcu .m-model{
+  position:relative;overflow:hidden;border-top:1px solid var(--border);
+  background:radial-gradient(ellipse closest-corner,#f5fbfa15 35%,#bccfcd44),
+    radial-gradient(#617f7b45 .83px,transparent 1px) 0 0/17px 17px,#edf3f1;
+}
+#mcu .m-canvas{width:100%;height:100%;display:block;touch-action:none;filter:drop-shadow(0 14px 12px #18323533)}
+#mcu .m-caption,#mcu .m-scale{pointer-events:none;position:absolute;left:22px}
+#mcu .m-caption{top:17px;display:grid;gap:3px}
+#mcu .m-caption b{font-size:18px;color:#123a35}
+#mcu .m-caption small,#mcu .m-scale{font:13px var(--mono);color:#4b6968}
+#mcu .m-scale{bottom:18px}
+#mcu [data-m=fit]{position:absolute;bottom:15px;right:18px;background:#fff;border:1px solid var(--border)}
+#mcu .m-term{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  background:#10282d;color:#e5fcf7;min-width:0
+}
+#mcu .m-band{padding:7px 17px;border-bottom:1px solid #c5e2e01c;gap:12px}
+#mcu .m-band span,#mcu .m-band label,#mcu .m-band button{font-size:12px;color:#acc8c5}
+#mcu .m-band label{margin-left:auto;white-space:nowrap}
+#mcu .m-band input{vertical-align:middle;accent-color:#76d6af}
+#mcu .m-band button{padding:6px}
+#mcu .m-band button:hover{background:#20454a;color:#fff}
+#mcu .m-band svg{width:15px;height:15px}
+#mcu .m-log{
+  white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;scrollbar-width:thin;
+  scrollbar-color:#4f7275 #10282d;margin:0;padding:11px 19px;font:13px/1.68 var(--mono);
+  color:#d7e8e6;tab-size:4;
+}
+#mcu .m-note{color:#9fbfbe}
+#mcu .m-data{color:#8de4c0}
+#mcu .m-wheel{color:#9ed8ff}
+#mcu .m-tx{color:#f8d788}
+#mcu .m-fail{color:#ffae9c}
+#mcu .m-send{
+  border-top:1px solid #d6fff622;padding:7px 12px 8px 20px;background:#18383e;gap:12px
+}
+#mcu .m-send span{font-size:23px;color:#80e2c1}
+#mcu .m-send input{
+  flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font:14px/1.7 var(--mono)
+}
+#mcu .m-send input::placeholder{color:#aac2c3}
+#mcu .m-send button{background:#235358;color:#c8f7ec;padding:6px 14px}
+#mcu .m-send button:not(:disabled):hover{background:#326b6e}
+#mcu .m-section,#mcu .m-summary{padding:clamp(14px,2.2vh,23px) clamp(16px,1.55vw,24px)}
+#mcu .m-section+.m-section,#mcu .m-summary{border-top:1px solid #e0eae7}
+#mcu .m-row{justify-content:space-between}
+#mcu .m-row b{font-size:15px}
+#mcu .m-section:first-child .m-row b{font-size:19px}
+#mcu .m-state{font-size:12px;color:#647a78;display:inline-flex;gap:7px;align-items:center}
+#mcu .m-state:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+#mcu .m-state:is([data-s=running],[data-s=built]){color:#07805a}
+#mcu .m-state:is([data-s=starting],[data-s=building],[data-s=connecting]){color:#956011}
+#mcu .m-state:is([data-s=offline],[data-s=error]){color:#b54831}
+#mcu .m-buttons{margin:14px 0 10px}
+#mcu .m-buttons button,#mcu .m-presets button,#mcu .m-arrows button{
+  flex:1;min-width:0;border:1px solid #d5e2df;padding:7px 8px
+}
+#mcu [data-m=run]{background:#067555;color:white;border-color:#067555}
+#mcu [data-m=run]:hover:not(:disabled){background:#005f44}
+#mcu [data-m=stop]:not(:disabled),#mcu [data-m=brake]:not(:disabled){color:#b93f30}
+#mcu .m-section p,#mcu .m-summary{font-size:12px;color:var(--muted);line-height:1.7}
+#mcu .m-section code{font:12px/1.7 var(--mono);color:#386d60}
+#mcu .m-section.m-monitor{background:#103237;color:#eefbf6;padding-block:15px}
+#mcu .m-live{align-items:baseline;padding:7px 0}
+#mcu .m-raw{font:600 35px/1.1 var(--mono)}
+#mcu .m-live small{font:13px var(--mono);color:#a7c2c0}
+#mcu .m-volt{margin-left:auto;font:16px var(--mono);color:#9bf0ca}
+#mcu .m-plot{width:100%;height:clamp(46px,7.4vh,88px);display:block}
+#mcu .m-limits{font-size:11px;color:#9fc0bd}
+#mcu .m-bulb{font-size:12px;font-weight:500;color:#cadcda}
+#mcu .m-bulb i{width:12px;height:12px;border:1px solid #acc7c1;border-radius:50%;background:#516a6b}
+#mcu .m-bulb.m-on{color:#ffa694}
+#mcu .m-on i{border-color:#ffb9a6;background:#ff735a;box-shadow:0 0 0 3px #ee6f5330,0 0 15px #ff755695}
+#mcu [data-m=auto]{padding:4px 8px;font-size:12px}
+#mcu .m-input{margin:11px 0 9px;gap:14px}
+#mcu .m-input input[type=range]{min-width:0;flex:1;cursor:pointer}
+#mcu .m-input input[type=number]{width:71px;padding:5px 6px;border:1px solid #cad8d4;border-radius:6px;font:15px var(--mono);color:#254643}
+#mcu .m-presets,#mcu .m-arrows{margin-bottom:9px}
+#mcu .m-presets button{font-size:12px;padding:6px 5px}
+#mcu .m-motors{font-size:12px;color:var(--muted);margin:10px 0}
+#mcu .m-motors div{flex:1;background:#f1f6f4;padding:6px 12px;border-radius:8px}
+#mcu .m-motors output{color:#214e47;font:600 16px var(--mono);margin-left:8px}
+#mcu .m-summary{background:#f8faf9;margin-top:auto;padding-block:13px}
+@media(max-height:840px){
+  #mcu{height:calc(100dvh - 60px);padding-block:12px}
+  #mcu .m-section,#mcu .m-summary{padding-block:10px}
+  #mcu .m-plot{height:48px}
+  #mcu .m-live{padding:4px 0}
+  #mcu .m-raw{font-size:30px}
+  #mcu .m-buttons,#mcu .m-input,#mcu .m-motors{margin-block:7px}
+  #mcu .m-boards{padding-block:8px}
+}
+@media(max-width:1120px){
+  #mcu .m-boards{padding-inline:8px;gap:3px}
+  #mcu .m-boards button{padding-inline:9px;font-size:13px}
+}
+@media(max-width:950px){
+  #mcu{height:auto;grid-template-columns:minmax(0,1fr)}
+  #mcu .m-lab{grid-template-rows:auto max(280px,40vh) 250px}
+  #mcu .m-side{display:grid;grid-template-columns:1fr 1fr}
+  #mcu .m-summary{grid-column:1/-1}
+}
+@media(max-width:650px){
+  #mcu{padding:8px;gap:10px}
+  #mcu .m-side{display:flex}
+  #mcu .m-band{gap:5px;padding-inline:12px}
+  #mcu .m-band span{display:none}
+  #mcu .m-caption,#mcu .m-scale{left:12px}
+  #mcu .m-caption b{font-size:16px}
+  #mcu .m-scale{font-size:12px}
+  #mcu .m-send input{font-size:12px}
+  #mcu .m-send{padding-inline:10px;gap:6px}
+}
+
+
+/* Board selector and normalized virtual signal harness */
+#mcu{--green:var(--accent);--border:var(--line);--muted:#667590;color:var(--ink);gap:14px;padding:14px;background:#f3f5f9}
+#mcu .m-side,#mcu .m-lab{border-color:var(--line);box-shadow:0 2px 6px #10274904}
+#mcu .m-model{background:radial-gradient(#9db0c639 .87px,transparent .95px) 0 0/16px 16px,radial-gradient(ellipse at 50% 39%,#f9fbff 24%,#e4eaf5)}
+#mcu .m-term{background:#131d30}
+#mcu .m-caption b,#mcu .m-section b,#mcu .m-live output,#mcu .m-motors output{color:var(--ink)}
+#mcu .m-caption small,#mcu .m-scale{color:#63718a}
+#mcu .m-section,#mcu .m-summary{border-color:var(--line)}
+#mcu .m-boards{position:relative;gap:5px;padding:9px 11px}
+#mcu .m-boards button{font:600 13px/1.5 'Segoe UI',sans-serif;padding:7px 11px;color:#5d6980}
+#mcu .m-boards [aria-pressed=true],#mcu .m-boards [aria-pressed=true]:disabled:hover{background:#eaf1ff;color:var(--accent)}
+#mcu .m-boards [data-m=select]{background:#f2f5fa;border:1px solid var(--line);color:#34547f}
+#mcu .m-boards [data-board=stm32f100]{margin-left:8px;position:relative}
+#mcu .m-boards [data-board=stm32f100]:before{content:"";position:absolute;left:-7px;height:17px;width:1px;background:var(--line)}
+#mcu .m-plot{background:#182640}
+#mcu .m-presets button.active,#mcu [data-m=auto].active{background:#edf3ff;color:#245be6}
+#mcu .m-motors div,#mcu .m-summary{background:#f4f7fb}
+#mcu .m-input input[type=number],#mcu .m-dial input[type=number]{padding:5px 6px;text-align:right;border-radius:6px;border:1px solid var(--line);font:13px var(--mono);background:#fff;color:#34435f;min-width:0}
+#mcu .adapter button{font-size:12px;border:1px solid var(--line);background:#f7f9fd;padding:5px 8px;color:#3f536e}
+#mcu .adapter button:hover{background:#edf3ff;color:var(--accent);border-color:#c5d8ff}
+#mcu .adapter .m-quick{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+#mcu .adapter .m-quick button{font-family:var(--mono);font-size:12px}
+#mcu .adapter [data-io=pick]{color:var(--accent);background:#edf3ff;border:0}
+#mcu .m-module{margin-top:10px;display:flex;align-items:center;gap:10px}
+#mcu .m-module>i{width:57px;flex-shrink:0}
+#mcu .m-module .ws-img{width:100%}
+#mcu .m-module b,#mcu .m-module small{display:block}
+#mcu .m-module small{font-size:12px;color:var(--muted)}
+#mcu .m-module button{margin-left:auto;border:0;padding:6px}
+#mcu .m-dial{display:grid;grid-template-columns:1fr 71px auto;align-items:center;margin:10px 0;gap:7px;font-size:12px;color:#485b77}
+#mcu .m-dial input{width:100%;min-width:0}
+#mcu .m-section code.m-result{background:#eaf8f3;color:#14714d;padding:3px 8px;border-radius:5px}
+#mcu .m-section code.m-source{color:#40577b}
+#mcu .m-section .m-attached p{margin-top:7px}
+#mcu .m-section .m-quick button:active{transform:scale(.96)}
+@media(min-width:951px){#mcu{height:calc(100dvh - var(--shell))}}
+@media(max-width:1150px){#mcu .m-boards button{padding:6px 8px;font-size:12px}#mcu .m-boards{gap:4px}}
+@media(max-width:650px){#mcu{padding:7px}#mcu .m-boards{padding:6px}#mcu .m-caption{top:8px}#mcu .m-scale{bottom:9px}#mcu .m-side{overflow:visible}}
+
+#mcu .m-section.m-monitor,#mcu .m-plot{background:#16243c}
+#mcu .m-section.m-monitor b,#mcu .m-live output{color:#f2f8ff}
+#mcu .m-section.m-monitor .m-volt{color:#86efd0}
+#mcu .m-send{background:#1b2e49}
+#mcu .m-send button{background:#2b4974;color:white}
