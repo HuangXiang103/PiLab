@@ -61,9 +61,10 @@ export function serveUI({port,mode,connect,onReady}){
     res.setHeader('Content-Type',mime.startsWith('text/')?mime+'; charset=utf-8':mime);
     createReadStream(path).on('error',()=>res.destroy()).pipe(res);
   });
+  let sockets;
   if(live){
     mkdirSync('.state',{recursive:true});
-    const sockets=new WebSocketServer({noServer:true,maxPayload:4*1024*1024});
+    sockets=new WebSocketServer({noServer:true,maxPayload:4*1024*1024});
     const origins=new Set([local(port)]);
     if(mode==='bridge'&&port===8766)origins.add(local(8765));
     const channels=mode==='mcu'?['esp']:['sensor','module','drive','desktop','shell','esp','ros','io','workspace','teach'];
@@ -79,7 +80,12 @@ export function serveUI({port,mode,connect,onReady}){
   }
   server.listen(port,address,()=>{
     if(live)writeFileSync(tokenPath(port),token,{mode:0o600});
-    onReady?.(live?launchURL(port,port):local(port)+'/');
+    onReady?.(live?launchURL(port,port):local(port)+'/',()=>{
+      server.close();
+      server.closeAllConnections();
+      // The channel close handlers release virtual serial and SSH processes.
+      for(const ws of sockets?.clients??[])ws.terminate();
+    });
   });
   return server;
 }

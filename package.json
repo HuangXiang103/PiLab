@@ -1,6 +1,6 @@
 {
   "name": "pilab-local",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -31,6 +31,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "build:windows": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File windows/build.ps1",
     "start": "node lab.mjs open",
     "preview": "node lab.mjs preview",
     "mcu": "node lab.mjs mcu",

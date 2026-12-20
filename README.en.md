@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · [Quick start](#quick-start) · [First experiment](#how-does-the-lidar-mount-affect-stopping-distance) · [Linux drivers](#develop-linux-drivers-on-the-pi) · [Firmware](#build-firmware-and-test-circuits) · [Robot design](#build-a-robot-from-your-own-model) · [ROS 2](#control-the-robot-with-ros-2) · [Tests](#verify-the-environment)
 
+**[Download PiLab 2.1.1 for Windows x64](https://github.com/HuangXiang103/PiLab/releases/download/v2.1.1/PiLab-2.1.1-windows-x64.exe)** · [Desktop guide](windows/README.md#english) · [Release notes and SHA-256](https://github.com/HuangXiang103/PiLab/releases/tag/v2.1.1)
+
 PiLab brings robot assembly, firmware builds and embedded Linux development to a Windows PC. Import a chassis you designed, mount a Raspberry Pi, wheels, LiDAR and a camera, then write a ROS 2 node on ARM64 Linux to drive the rover. Record the run to see how a change in mounting position or control logic affects where the robot stops.
 
 **You can start without a physical board.** The browser runs the 3D scene and circuit experiments. Raspberry Pi OS in QEMU builds programs and loads kernel modules. Separate processor emulators execute your MCU firmware. Install the parts you need and select **EN** in the top right to switch languages. Your code, project names, terminal output and serial logs stay intact.
@@ -20,6 +22,8 @@ PiLab brings robot assembly, firmware builds and embedded Linux development to a
 | Does camera placement affect the estimated bearing? | Place a red target and process rendered RGB frames in Python. | [Pixel count, centroid and horizontal bearing](preview/linux-vision.png) |
 
 ## Quick start
+
+**Using the Windows executable?** Launch the EXE, select **EN**, open **Examples** and import `02-rover.robot.json`. The offline preview includes six projects and the required runtimes. Use **Environments** to install Pi, ROS 2 or MCU tools online. The commands below are for a source checkout.
 
 ### Try assembly and motion
 

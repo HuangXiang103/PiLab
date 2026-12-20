@@ -84,6 +84,7 @@ async function open(){
 
 function serve(mode){
   const apiPort=mode==='bridge'?8766:port;
+  let timer;
   serveUI({port:apiPort,mode,connect(channel,ws){
     if(channel==='desktop')desktop(ws);
     else if(channel==='shell')shell(ws);
@@ -94,7 +95,19 @@ function serve(mode){
     else if(channel==='ros')ros(ws);
       else if(channel==='teach')teach(ws);
     else sensor(ws,channel==='module');
-  },onReady(url){
+  },onReady(url,close){
+    // The Windows host owns this server and reads any session token locally.
+    // Signal only after our listener has bound successfully. Never log the URL.
+    if(process.argv.includes('--desktop')){
+      console.log('PILAB_DESKTOP_READY');
+      process.stdin.resume();
+      process.stdin.once('end',()=>{
+        clearInterval(timer);
+        close();
+        setTimeout(()=>process.exit(0),3000).unref();
+      });
+      return;
+    }
     if(mode==='preview'){
       console.log('PiLab preview  '+url+'  •  Ctrl+C to exit');
       if(process.argv.includes('--open'))launch(url);
@@ -105,7 +118,7 @@ function serve(mode){
     }
   }});
   if(mode==='live'||mode==='bridge'){
-    const timer=setInterval(()=>{if(!alive()){clearInterval(timer);process.exit(0);}},10000);
+    timer=setInterval(()=>{if(!alive()){clearInterval(timer);process.exit(0);}},10000);
   }
 }
 function shell(ws) {

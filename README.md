@@ -2,6 +2,8 @@
 
 [English](README.en.md) · [快速开始](#快速开始) · [小车实验](#雷达前移后小车会停在哪里) · [Linux 驱动](#在树莓派上开发-linux-驱动) · [单片机](#编译固件和调试电路) · [三维装配](#从自己的模型搭建机器人) · [ROS 2](#用-ros-2-控制机器人) · [测试](#如何验证结果)
 
+**[下载 Windows x64 桌面版 2.1.1](https://github.com/HuangXiang103/PiLab/releases/download/v2.1.1/PiLab-2.1.1-windows-x64.exe)** · [安装与使用](windows/README.md) · [版本说明与 SHA-256](https://github.com/HuangXiang103/PiLab/releases/tag/v2.1.1)
+
 PiLab 让你在一台 Windows 电脑上完成机器人装配、固件编译和嵌入式 Linux 开发。你可以导入自己画的底盘，装上树莓派、轮组、雷达和相机，再让运行在 ARM64 Linux 中的 ROS 2 节点读取传感器、控制小车，最后用轨迹和采样数据检查结果。
 
 **没有开发板也能开始。** 浏览器负责三维场景、电路和交互。QEMU 中的 Raspberry Pi OS 负责编译程序、加载内核模块和运行 ROS 2。单片机固件在对应的处理器仿真器里执行。三个部分可以分开安装，界面支持中英文切换。
@@ -20,6 +22,8 @@ PiLab 让你在一台 Windows 电脑上完成机器人装配、固件编译和�
 | 相机换了位置，目标方向会怎样变？ | 放置红色标靶，转动相机，让 Python 节点处理车载相机的 RGB 图像。 | [视觉节点](preview/linux-vision.png)输出的红色像素数、质心和水平角 |
 
 ## 快速开始
+
+**使用 Windows 桌面版**时，双击下载的 EXE，点底部「示例项目」，导入 `02-rover.robot.json` 即可开始。预览所需的运行库和六个工程都在包内。用「环境管理」按需联网安装树莓派、ROS 2 或单片机工具链。源码开发者可用下方命令。
 
 ### 先体验三维装配与运动
 
